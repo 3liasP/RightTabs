@@ -5,6 +5,7 @@
   "description": "Move the current tab and tabs to the right into a new window.",
   "permissions": [
     "tabs",
+    "windows",
     "contextMenus"
   ],
   "background": {
