@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "RightTabs",
+  "version": "1.0",
+  "description": "Move the current tab and tabs to the right into a new window.",
+  "permissions": [
+    "tabs",
+    "contextMenus"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "move_tabs_right": {
+      "suggested_key": {
+        "default": "Alt+Shift+Right",
+        "mac": "Alt+Shift+Right"
+      },
+      "description": "Move tabs to the right into a new window"
+    }
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
