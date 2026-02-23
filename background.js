@@ -7,7 +7,7 @@ chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({
     id: "move-right-tabs",
     title: "Move tabs to the right into a new window",
-    contexts: ["tab"] // Show only when right-clicking a tab (if supported by browser/UI) or generally available
+    contexts: ["all"] // "tab" is not supported in all browsers/versions, using "all" as fallback
     // Note: Chrome context menus on tabs are limited, usually 'all' or 'page' is safer for general context,
     // but the prompt asks for "right-clicking a tab".
     // 'tab' context is supported in standard Chrome extensions API but implementation varies by browser UI.
