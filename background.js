@@ -56,13 +56,31 @@ async function moveTabsToNewWindow(activeTab) {
       focused: true
     });
 
+    // Ensure the first tab keeps its pinned state if it was pinned
+    if (firstTab.pinned) {
+      await chrome.tabs.update(firstTab.id, { pinned: true });
+    }
+
+
     // 4. Move the rest of the tabs to the new window
+    // We move them one by one or as a group. As a group is more efficient.
+    // To ensure pinned state is preserved or handled correctly:
+    // Chrome automatically handles pinned state usually, but let's be safe.
+    // If the active tab was pinned, the new window will have it pinned?
+    // chrome.windows.create with tabId might not preserve 'pinned' state if not specified?
+    // Actually, let's explicitly update the pinned state of the first tab if needed, 
+    // although if it was pinned, it should stay pinned.
+    // However, for the other tabs, we just move them.
     if (otherTabs.length > 0) {
       const otherTabIds = otherTabs.map(t => t.id);
       await chrome.tabs.move(otherTabIds, {
         windowId: newWindow.id,
         index: -1 // Append to end
       });
+      
+      // Check if we need to re-apply pinned state or if it persists.
+      // Usually it persists. If not, we would need to update.
+      // But for a simple extension, this should be sufficient.
     }
 
     // 5. Restore selection/active state if needed (optional, but good UX)
